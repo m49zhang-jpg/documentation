@@ -292,11 +292,25 @@ E-commerce promotional code
 
 To offer a discounted pricelist for customers with a specific discount code, access the relevant
 :ref:`pricelist form <ecommerce/prices/pricelists>`, go to the :guilabel:`Ecommerce` tab, and add
+<<<<<<< 6c912d60b75a318aa12a62c76eddec957760877d
 an :guilabel:`E-commerce Promotional Code`, e.g., `SUMMERSALE10%`. Then, go to the :guilabel:`Rules`
 tab, click :guilabel:`Add a line`, and :ref:`configure the discount <sales/products/price-rules>`.
 When a customer inserts the code during the :ref:`checkout process
 <ecommerce/checkout/review_order>`, this discount is granted according to the configuration in the
 :guilabel:`Rules` tab.
+||||||| 65a597756b01937ee3cdeafd055597a2d63ef15f
+an :guilabel:`E-commerce Promotional Code`, e.g., `SUMMERSALE10%`. Then, go to the :guilabel:`Sales
+Price` tab, click :guilabel:`Add a line`, and :ref:`configure the discount
+<sales/products/price-rules>`. When a customer inserts the code during the :ref:`checkout process
+<ecommerce/checkout/review_order>`, this discount is granted according to the :guilabel:`Sales
+Price` configuration.
+=======
+an :guilabel:`E-commerce Promotional Code`, e.g., `SUMMERSALE10%`. Then, go to the :guilabel:`Sales
+Prices` tab, click :guilabel:`Add a line`, and :ref:`configure the discount
+<sales/products/price-rules>`. When a customer inserts the code during the :ref:`checkout process
+<ecommerce/checkout/review_order>`, this discount is granted according to the :guilabel:`Sales
+Prices` configuration.
+>>>>>>> 2c46f4e66e946c4cb34cacab52006e7c04083df5
 
 .. note::
    Make sure that the :ref:`Promo Code <ecommerce/checkout/review_order>` option
