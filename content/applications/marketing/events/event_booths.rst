@@ -31,18 +31,18 @@ Booth categories
 *Booth Categories* allow users to define custom types of booth reservations at different price tiers
 as well as the option to allow sponsors to reserve these booths.
 
-With the *Booth Management* setting activated, Odoo automatically creates three default booth
-categories: a *Standard Booth*, *Premium Booth*, and *VIP Booth*. Users can modify/duplicate these
+When the *Booth Management* setting is activated, Odoo automatically creates three default booth
+categories: *Standard Booth*, *Premium Booth*, and *VIP Booth*. Users can modify/duplicate these
 default categories or create new, custom categories. In either case, booth categories **must** exist
 in the database before users can create events.
 
 Booth categories dashboard
 --------------------------
 
-The booth categories can be accessed by navigating to :menuselection:`Events app --> Configuration
+To view and manage booth categories, navigate to :menuselection:`Events app --> Configuration
 --> Booth Categories`.
 
-This opens the :guilabel:`Booth Category` dashboard, which displays a list of all created booth
+The :guilabel:`Booth Category` dashboard displays a list of all created booth
 categories along with information including the booth category name, associated *Event Booth*
 product, and price.
 
@@ -89,7 +89,7 @@ the square footage, any amenities, size of display screen, etc.).
 Add booths to events
 ====================
 
-After configuring booth categories, users can then create and add reservable booths to specific
+After configuring booth categories, booths can be created and added to specific
 events.
 
 Booths dashboard
@@ -108,9 +108,8 @@ already been reserved and are no longer available.
    :icon:`fa-area-chart` :guilabel:`(Graph)`, or :icon:`oi-view-pivot` :guilabel:`(Pivot)` views for
    users to track insights about booths for a particular event.
 
-In any given view, the search bar provides :guilabel:`Group By` options in addition to the default
-:guilabel:`Available` and :guilabel:`Unavailable` filters, allowing users to view and organize their
-booths by specific grouping options. The following are the available options in **Events**:
+In addition to the default
+:guilabel:`Available` and :guilabel:`Unavailable` filters, the **Booths** dashboard can be grouped by the following:
 
 - :guilabel:`Status`: Group by the availability of the booths. This is the default grouping option.
 - :guilabel:`Renter`: Group by the individual renters of the booths.
@@ -121,8 +120,6 @@ booths by specific grouping options. The following are the available options in 
 See the :doc:`reporting <../../essentials/reporting>` documentation for more information about views
 and how to apply filters and grouping options.
 
-To modify an existing booth, click the desired booth from the :guilabel:`Booths` page, and proceed
-to make any necessary changes in the booth form.
 
 Create an event booth
 ---------------------
@@ -176,7 +173,7 @@ Booth* event sub-menu link.
 This section outlines how to configure the event website to allow renters to reserve booths. It then
 provides a view of how renters can reserve the booths through the website.
 
-Booths page configuration
+Enable booth reservations
 -------------------------
 
 To access the event booths page for a specific event, navigate to the event form in the **Events**
@@ -207,7 +204,7 @@ debug mode, renters can then view and reserve available booths.
 
 .. _events/booth-reservation/reserving:
 
-Reserving booths on the website
+Reserve a booth
 -------------------------------
 
 Renters can access the *Get A Booth* page on the event website by selecting the desired event from
