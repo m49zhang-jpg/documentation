@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ted Zhang Portfolio</title>
+<meta name="claude:search" content="A personal software engineering portfolio and resume site. Visitors read a profile, a timeline of ERP and data work, coding projects, skills and education, and find contact details. It looks like an illustrated bill-of-materials tree on a warm pink ground with teal and claret bands, similar to a developer portfolio or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, confident and tidy: an engineer's portfolio
+   IDEA a multi-level bill of materials: Ted is the top assembly, his education, work, projects and skills are the parts
+   PICTURE a large BOM tree with data packets flowing from the root out to every component
+   COLOUR pale pink ground, ink, teal band for experience, claret accent and footer
+   TYPE Libre Franklin 800 for display, Libre Franklin for text
+   LAYOUT name across the top, tree wide beneath beside a facts column; phone stacks name, tree, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f4ebe6);--mute:light-dark(#5c4f4a,#c2b3ac);--card:light-dark(#fff6f3,#271d19);--line:light-dark(#e9c3b8,#4a3a33);--teal:light-dark(#0d7680,#4fb7bf);--claret:light-dark(#990f3d,#e0587f);--band:light-dark(#0d7680,#0f3e43);--bandink:#f4fbfb}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:24px}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-weight:800;text-decoration:none;font-size:18px;margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:2px;flex-wrap:wrap;position:relative}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:var(--mute);transition:color .25s}
+.links a:hover,.links a.on{color:var(--ink)}
+.pill{position:absolute;bottom:4px;height:3px;border-radius:2px;background:var(--claret);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0}
+/* hero */
+.hero{padding-top:clamp(32px,5vw,64px)}
+.name{font-size:clamp(48px,9vw,112px);line-height:.95;letter-spacing:-.035em}
+.lede{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin:18px 0 28px}
+.role{font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--teal)}
+.lede p{margin:0;color:var(--mute);max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.fig{position:relative;min-height:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-family:"Libre Franklin",system-ui,sans-serif}
+.nd{cursor:pointer}
+.nd rect{transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.nd:hover rect,.nd:focus rect{transform:scale(1.06)}
+.nd:focus{outline:none}
+.nd:focus-visible rect{stroke:var(--claret);stroke-width:3}
+.facts{display:grid;gap:12px;align-content:stretch}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fact b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.fact span{font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px "Libre Franklin",sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.chip:focus-visible,.links a:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 56px}
+.about p{font-size:17px}
+.big{font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+/* experience band */
+.exp{background:var(--band);color:var(--bandink)}
+.exp .mute{color:color-mix(in srgb,var(--bandink) 75%,transparent)}
+.tl{margin:8px 0 40px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:color-mix(in srgb,var(--bandink) 75%,transparent);border-top:1px solid color-mix(in srgb,var(--bandink) 35%,transparent);padding-top:6px;font-variant-numeric:tabular-nums}
+.lane{position:relative;height:44px;margin-bottom:8px}
+.bar{position:absolute;top:0;height:100%;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;transition:filter .3s}
+.bar:hover{filter:brightness(1.08)}
+.blab{position:absolute;top:0;height:100%;display:flex;align-items:center;margin-left:10px;font-weight:600;font-size:14px;white-space:nowrap}
+.b1{background:#f4fbfb;color:#0d4c52}
+.b2{background:#ffd3c7;color:#6e0b2c}
+.grad{position:absolute;top:0;height:100%;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap;transform:translateX(-100%);padding-right:12px}
+.grad::after{content:"";width:14px;height:14px;border-radius:50%;background:#ffd3c7;box-shadow:0 0 0 5px color-mix(in srgb,#ffd3c7 30%,transparent)}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.job{background:color-mix(in srgb,#000 14%,transparent);border-radius:16px;padding:24px}
+.job .when{font-size:14px;white-space:nowrap}
+.job h3{margin:6px 0 4px}
+.job ul{margin:14px 0 0;padding-left:18px}
+.job li{margin-bottom:8px}
+/* projects */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head h2{margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Libre Franklin",sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chip[aria-pressed=true]{background:var(--claret);border-color:var(--claret);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,opacity .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px -24px color-mix(in srgb,var(--ink) 60%,transparent)}
+.card.hide{display:none}
+.art{height:150px;display:block;width:100%}
+.cbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.stack{font-size:14px;font-weight:600;color:var(--teal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--ink)}
+.soon{border-style:dashed;justify-content:center;align-items:flex-start;padding:28px;background:transparent}
+.soon p{color:var(--mute)}
+/* skills */
+.skills{background:var(--card);border-block:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.sk h3{font-size:17px;margin-bottom:12px;color:var(--claret)}
+.sk ul{list-style:none;margin:0;padding:0}
+.sk li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.sk li small{color:var(--mute);font-size:13px;white-space:nowrap}
+/* footer */
+footer{background:var(--claret);color:#fff}
+footer h2{color:#fff}
+footer .btn{border-color:#fff;background:#fff;color:#7a0c31}
+footer .btn.ghost{background:transparent;color:#fff}
+.mail{font-size:clamp(22px,3.4vw,36px);font-weight:600;word-break:break-all;margin:0 0 20px}
+.fine{margin-top:48px;font-size:14px;opacity:.85;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.facts,.jobs,.sk{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px;font-size:15px}.fig{min-height:420px}.grad span{display:none}.axis span:nth-child(even){visibility:hidden}.blab{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Ted Zhang</a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <span class="pill" id="pill"></span>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1 class="name">Ted Minghan Zhang</h1>
+    <div class="lede">
+      <span class="role">Software engineer and ERP specialist</span>
+      <p>B.Sc. Computer Science, Software Engineering specialization, University of Windsor, 2026.</p>
+    </div>
+    <div class="stage">
+      <div class="fig" id="fig" aria-label="Bill of materials diagram: Ted's education, experience, projects and skills as components of one assembly" role="img"><svg id="tree"></svg></div>
+      <div class="facts">
+        <div class="fact"><b>Education</b><span>University of Windsor, class of 2026</span></div>
+        <div class="fact"><b>Focus</b><span>Software engineering, ERP systems, data</span></div>
+        <div class="fact"><b>Based in</b><span>Mississauga, Ontario</span></div>
+        <div class="fact"><b>Speaks</b><span>English and Mandarin</span></div>
+        <div class="btns"><a class="btn" href="#projects">See projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div><h2>About</h2><p class="big">I build software that keeps data honest, from ERP master data to Python analytics tools.</p></div>
+    <div>
+      <p>I'm a recent Computer Science graduate from the University of Windsor with a specialization in Software Engineering. Before and alongside my studies I worked in manufacturing ERP, helping roll out DELMIAworks across a headquarters and several North American subsidiaries, then running and improving it after go-live.</p>
+      <p>That work taught me how much a system depends on clean, consistent data: I've migrated legacy records with Oracle SQL, set naming conventions for multi-level bills of materials, automated documentation with VBA, and built recurring reports in Crystal Reports and Excel.</p>
+      <p>Today I combine that operational experience with a software engineering foundation in Python, C, C#, C++, Java and SQL, building applications like the investment analysis tools and multiplayer game below.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="tl" aria-hidden="true">
+      <div class="lane"><div class="bar b1" id="bar1"></div><span class="blab" id="lab1">ERP/BOM coordinator</span></div>
+      <div class="lane"><div class="bar b2" id="bar2"></div><span class="blab" id="lab2">ERP specialist</span><div class="grad" id="grad"><span>B.Sc. graduate</span></div></div>
+      <div class="axis" id="axis"></div>
+    </div>
+    <div class="jobs">
+      <article class="job">
+        <span class="when mute">Mar 2020 to Mar 2022</span>
+        <h3>ERP Specialist</h3>
+        <span class="mute">Quality Models Ltd, Lakeshore, ON</span>
+        <ul>
+          <li>Maintained and enhanced the DELMIAworks ERP system after implementation, keeping data aligned with evolving business requirements.</li>
+          <li>Governed ERP master data: BOMs, inventory items, vendors, customers and packaging specifications.</li>
+          <li>Enforced data standards and naming conventions to improve traceability and reporting accuracy across supply chain functions.</li>
+          <li>Supported integration of additional manufacturing subsidiaries into the ERP environment.</li>
+          <li>Produced recurring financial and operational reports in Crystal Reports and Excel on cost structures and performance.</li>
+          <li>Reviewed and approved Engineering Change Forms against system rules, data standards and process constraints.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <span class="when mute">Oct 2018 to Mar 2020</span>
+        <h3>ERP/BOM Coordinator</h3>
+        <span class="mute">Quality Models Ltd, Lakeshore, ON</span>
+        <ul>
+          <li>Supported the DELMIAworks (formerly IQMS) implementation on a cross-functional team spanning Accounting, Engineering and IT, working with vendor support.</li>
+          <li>Took part in the rollout across headquarters and multiple North American manufacturing subsidiaries.</li>
+          <li>Led data collection and migration from the legacy GRMS ERP, shop floor systems and instruction books using Oracle SQL, with structured validation.</li>
+          <li>Consolidated multi-level BOMs, item masters and packaging specifications, and set the naming conventions and data structures used during implementation.</li>
+          <li>Automated legacy instruction book documentation with VBA and Excel macros, reducing manual maintenance during the transition.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><div class="chips" id="chips" role="group" aria-label="Filter projects"></div></div>
+    <div class="grid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>Open to software engineering, ERP and data roles. The quickest way to reach me is email.</p>
+    <p class="mail" id="mail">m49zhang@gmail.com</p>
+    <div class="btns"><a class="btn" href="mailto:m49zhang@gmail.com">Send an email</a><button class="btn ghost" id="copy" type="button">Copy address</button></div>
+    <div class="fine"><span>Ted Minghan Zhang, Mississauga, ON</span><span id="yr"></span></div>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- Content: add new projects to this list ---------- */
+const projects=[
+  {title:"Investment Portfolio and Securities Analysis App",stack:"Python, Flask",cat:"Python",art:"chart",
+   text:"Flask web applications for equity portfolio analysis, optimization and technical analysis of securities, with portfolio construction tools and efficient frontier visualization.",
+   tags:["Mean-variance optimization","Sharpe ratio","Beta and alpha","CAPM","Moving averages","Elliott Wave"],link:""},
+  {title:"Turn-Based Multiplayer Board Game",stack:"Unity, Python, Blender",cat:"Unity",art:"board",
+   text:"A cross-platform multiplayer board game inspired by party board games, with gameplay scripting in Python and custom assets modelled in Blender. Core mechanics centre on player progression and resource management, with the goal of eliminating opposing players.",
+   tags:["Multiplayer","Game design","3D assets","Cross-platform"],link:""}
+];
+const skills=[
+  {h:"Programming",items:[["Python",""],["Java",""],["C#",""],["C++",""],["C",""],["SQL","Oracle"]]},
+  {h:"ERP systems",items:[["DELMIAworks","formerly IQMS"],["GRMS","legacy"],["ERP implementation",""],["Database administration",""]]},
+  {h:"Data and reporting",items:[["Master data governance",""],["Data migration",""],["Crystal Reports",""],["Excel, VBA, macros",""]]},
+  {h:"Domain and languages",items:[["Manufacturing operations",""],["BOMs and change control",""],["English",""],["Mandarin",""]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Project art ---------- */
+const art={
+  chart:()=>{let p="",s=7,y=110;const pts=[];for(let i=0;i<=20;i++){s=s*16807%2147483647;y=Math.max(30,Math.min(125,y-4+(s%17)-9));pts.push([i*20,y])}
+    p=pts.map((q,i)=>(i?"L":"M")+q[0]+" "+q[1]).join("");
+    return `<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="none"><rect width="400" height="150" fill="var(--teal)"/><path d="${p}L400 150L0 150Z" fill="#f4fbfb" opacity=".18"/><path d="M0 120C120 40 260 30 400 20" stroke="#ffd3c7" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="${p}" stroke="#f4fbfb" stroke-width="3" fill="none"/>${[[80,70],[150,52],[230,40],[310,30]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="5" fill="#ffd3c7"/>`).join("")}</svg>`},
+  board:()=>{let c="";const cols=["#ffd3c7","#f4fbfb","#ffb199","#c9e8ea"];for(let i=0;i<12;i++){const x=20+i*31;c+=`<rect x="${x}" y="${i%2?95:85}" width="26" height="26" rx="5" fill="${cols[i%4]}"/>`}
+    return `<svg class="art" viewBox="0 0 400 150" preserveAspectRatio="none"><rect width="400" height="150" fill="var(--claret)"/>${c}<g transform="translate(140 30)"><rect width="38" height="38" rx="8" fill="#f4fbfb"/><circle cx="11" cy="11" r="4" fill="#990f3d"/><circle cx="27" cy="27" r="4" fill="#990f3d"/><circle cx="19" cy="19" r="4" fill="#990f3d"/></g><g transform="translate(200 22) rotate(14)"><rect width="38" height="38" rx="8" fill="#ffd3c7"/><circle cx="11" cy="11" r="4" fill="#990f3d"/><circle cx="27" cy="27" r="4" fill="#990f3d"/></g><path d="M300 80l12-40 12 40z" fill="#f4fbfb"/><circle cx="312" cy="38" r="8" fill="#f4fbfb"/></svg>`}
+};
+
+/* ---------- Projects + filter ---------- */
+const pgrid=document.getElementById("pgrid"),chips=document.getElementById("chips");
+const cats=["All",...new Set(projects.map(p=>p.cat))];
+pgrid.innerHTML=projects.map(p=>`<article class="card" data-cat="${esc(p.cat)}">${(art[p.art]||art.chart)()}<div class="cbody"><span class="stack">${esc(p.stack)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.link?`<a href="${esc(p.link)}">View project</a>`:""}<div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></article>`).join("")+
+  `<article class="card soon" data-cat="*"><h3>More projects on the way</h3><p>New coding projects will be added here soon.</p></article>`;
+chips.innerHTML=cats.map((c,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+  chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  const c=b.dataset.c;pgrid.querySelectorAll(".card").forEach(k=>k.classList.toggle("hide",!(c==="All"||k.dataset.cat===c||k.dataset.cat==="*")))});
+
+/* ---------- Skills ---------- */
+document.getElementById("sk").innerHTML=skills.map(g=>`<div><h3>${esc(g.h)}</h3><ul>${g.items.map(i=>`<li><span>${esc(i[0])}</span>${i[1]?`<small>${esc(i[1])}</small>`:""}</li>`).join("")}</ul></div>`).join("");
+
+/* ---------- Timeline (months from Jan 2018) ---------- */
+const T0=2018,T1=2027,span=(T1-T0)*12,pct=(y,m)=>((y-T0)*12+m)/span*100;
+const b1=document.getElementById("bar1"),b2=document.getElementById("bar2"),gr=document.getElementById("grad");
+b1.style.left=pct(2018,9)+"%";b1.style.width=(pct(2020,2)-pct(2018,9))+"%";
+b2.style.left=pct(2020,2)+"%";b2.style.width=(pct(2022,2)-pct(2020,2))+"%";
+gr.style.left=pct(2026,6)+"%";
+document.getElementById("lab1").style.left=pct(2020,2)+"%";document.getElementById("lab2").style.left=pct(2022,2)+"%";
+document.getElementById("axis").innerHTML=Array.from({length:T1-T0},(_,i)=>`<span>${T0+i}</span>`).join("");
+
+/* ---------- BOM tree ---------- */
+const tree=[
+  {l:"Education",to:"about",kids:["B.Sc. CS, 2026","Software Eng.","UWindsor"]},
+  {l:"Experience",to:"experience",kids:["ERP Specialist","BOM Coordinator"]},
+  {l:"Projects",to:"projects",kids:["Portfolio app","Board game"]},
+  {l:"Skills",to:"skills",kids:["Python, Java","C, C#, C++","SQL, ERP"]}
+];
+const svg=document.getElementById("tree"),fig=document.getElementById("fig");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,n=tree.reduce((a,t)=>a+t.kids.length,0);
+  const narrow=W<520,fs=narrow?13:15,pad=narrow?10:24,rowH=(H-pad*2)/n;
+  const rx=pad+(narrow?44:62),l1x=W*(narrow?.40:.42),lx=W*(narrow?.60:.64);
+  let row=0,paths="",nodes="",leaves="",dots="",k=0;
+  const ry=H/2;
+  tree.forEach((t,i)=>{
+    const y0=pad+row*rowH,y1=y0+t.kids.length*rowH,cy=(y0+y1)/2;
+    const d=`M${rx+40} ${ry}C${(rx+l1x)/2} ${ry} ${(rx+l1x)/2} ${cy} ${l1x-44} ${cy}`;
+    paths+=`<path id="p${i}" d="${d}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`;
+    t.kids.forEach((c,j)=>{const y=y0+(j+.5)*rowH,dd=`M${l1x+44} ${cy}C${(l1x+lx)/2} ${cy} ${(l1x+lx)/2} ${y} ${lx-8} ${y}`;
+      paths+=`<path id="q${k}" d="${dd}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+      leaves+=`<circle cx="${lx-4}" cy="${y}" r="5" fill="var(--teal)"/><text x="${lx+8}" y="${y+5}" font-size="${fs}" fill="var(--ink)">${esc(c)}</text>`;
+      if(!still)dots+=`<circle r="4" fill="var(--claret)"><animateMotion dur="2.6s" begin="${(k*.37).toFixed(2)}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"><mpath href="#q${k}"/></animateMotion></circle>`;
+      k++});
+    if(!still)dots+=`<circle r="5" fill="var(--teal)"><animateMotion dur="2.2s" begin="${(i*.55).toFixed(2)}s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".4 0 .2 1"><mpath href="#p${i}"/></animateMotion></circle>`;
+    nodes+=`<g class="nd" tabindex="0" role="link" aria-label="Go to ${t.l}" data-to="${t.to}"><rect x="${l1x-44}" y="${cy-17}" width="88" height="34" rx="17" fill="var(--bg)" stroke="var(--teal)" stroke-width="2"/><text x="${l1x}" y="${cy+5}" text-anchor="middle" font-size="${fs-1}" font-weight="600" fill="var(--ink)">${t.l}</text></g>`;
+    row+=t.kids.length});
+  const root=`<rect x="${rx-(narrow?44:58)}" y="${ry-28}" width="${narrow?88:116}" height="56" rx="14" fill="var(--claret)"/><text x="${rx}" y="${ry-3}" text-anchor="middle" font-size="${narrow?14:17}" font-weight="800" fill="#fff">Ted Zhang</text><text x="${rx}" y="${ry+15}" text-anchor="middle" font-size="12" fill="#ffd3c7">Level 0</text>`;
+  const hdr=narrow?"":`<text x="${pad}" y="${pad+4}" font-size="13" fill="var(--mute)">Assembly</text><text x="${l1x-44}" y="${pad+4}" font-size="13" fill="var(--mute)">Level 1</text><text x="${lx-8}" y="${pad+4}" font-size="13" fill="var(--mute)">Level 2</text>`;
+  svg.innerHTML=hdr+paths+dots+root+nodes+leaves;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const go=el=>{const t=document.getElementById(el.dataset.to);if(t)t.scrollIntoView({behavior:still?"auto":"smooth"})};
+svg.addEventListener("click",e=>{const g=e.target.closest(".nd");if(g)go(g)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".nd");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(g)}});
+
+/* ---------- Nav indicator ---------- */
+const links=[...document.querySelectorAll("#links a")],pill=document.getElementById("pill");
+const mark=id=>{links.forEach(a=>a.classList.toggle("on",a.hash==="#"+id));const a=links.find(a=>a.hash==="#"+id);
+  if(a){pill.style.left=a.offsetLeft+10+"px";pill.style.width=a.offsetWidth-20+"px";pill.style.opacity=1}else pill.style.opacity=0};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)mark(e.target.id==="top"?"":e.target.id)})},{rootMargin:"-45% 0px -50% 0px"});
+["top","about","experience","projects","skills","contact"].forEach(id=>io.observe(document.getElementById(id)));
+
+/* ---------- Contact ---------- */
+document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;
+  try{await navigator.clipboard.writeText("m49zhang@gmail.com");b.textContent="Copied"}catch(_){b.textContent="Select the address above"}
+  setTimeout(()=>b.textContent="Copy address",2200)});
+document.getElementById("yr").textContent="Portfolio, "+new Date().getFullYear();
+}
+</script>
+</body>
+</html>
